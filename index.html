@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สถานะการจองห้องประชุม</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+    }
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    .header {
+        background: #1f6d8c;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 20px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+    .select-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    select {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+    }
+    .status {
+        text-align: center;
+        font-size: 22px;
+        padding: 20px;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+    .free {
+        background: #d4edda;
+        color: #155724;
+    }
+    .busy {
+        background: #f8d7da;
+        color: #721c24;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="header">โปรดเลือกช่วงจองห้องประชุม</div>
+
+    <div class="select-group">
+        <select id="month">
+            <option value="">เลือกเดือน</option>
+            <option>มกราคม</option>
+            <option>กุมภาพันธ์</option>
+            <option>มีนาคม</option>
+        </select>
+
+        <select id="date">
+            <option value="">เลือกวันที่</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+        </select>
+
+        <select id="time">
+            <option value="">เลือกเวลา</option>
+            <option value="free">09:00 - 10:00</option>
+            <option value="busy">10:00 - 11:00</option>
+            <option value="free">11:00 - 12:00</option>
+        </select>
+    </div>
+
+    <div id="statusBox" class="status">
+        กรุณาเลือกวันและเวลา
+    </div>
+</div>
+
+<script>
+    const timeSelect = document.getElementById("time");
+    const statusBox = document.getElementById("statusBox");
+
+    timeSelect.addEventListener("change", function() {
+        if (this.value === "free") {
+            statusBox.textContent = "✅ ห้องว่าง";
+            statusBox.className = "status free";
+        } else if (this.value === "busy") {
+            statusBox.textContent = "❌ ห้องถูกจองแล้ว";
+            statusBox.className = "status busy";
+        } else {
+            statusBox.textContent = "กรุณาเลือกวันและเวลา";
+        }
+    });
+</script>
+</body>
+</html>
